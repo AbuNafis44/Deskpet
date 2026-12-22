@@ -127,3 +127,31 @@ graph LR
   - **Focus:** Pomodoro study timer, daily completed session tracker, and a Break-only Dino mini-game.
   - **Chat:** On-screen live voice transcript and AI status.
 - **Smart Wi-Fi & Web Portal:** Dark-mode browser dashboard for API keys, city coordinates, brightness, Auto Night Mode, and automatic 20-second Wi-Fi-to-Hotspot fallback.
+## Windows Laptop Voice Control (`wanda_pc_bridge.py`)
+
+Control your Windows 10/11 laptop hands-free over local Wi-Fi using **XiaoZhi** mode—no `pip install` or extra packages required (uses Python 3 built-in libraries only).
+
+### Supported Voice Commands
+- **Play Music / Video:** *"Hey Wanda, play `<song>` on YouTube"* or *"play `<song>` on YouTube Music"*
+- **Media & Volume:** *"Pause / play"*, *"Next track"*, *"Previous track"*, *"Volume up / down"*, *"Mute"*
+- **Open Apps:** Chrome, Edge, VS Code, Spotify, YouTube, YouTube Music, Notepad, Calculator, File Explorer, Terminal, WhatsApp
+- **Notifications:** *"Hey Wanda, check my laptop notifications"* (reads recent Windows toast notifications)
+
+### Quick Setup
+1. Download **`wanda_pc_bridge.py`** from this repository (for example, save it to `C:\wanda\wanda_pc_bridge.py`).
+2. Make sure your laptop and DeskPet are on the **same Wi-Fi network**, then run:
+   ```powershell
+   python wanda_pc_bridge.py
+   Click Allow if Windows Firewall prompts for local network access, and copy the printed URL (for example, http://192.168.x.x:8765).
+
+Open your DeskPet Web Portal, paste that URL into Laptop Bridge URL, and save.
+Optional: Run Silently on Windows Startup (No CMD Window)
+Close the terminal running the script, open Windows Terminal (PowerShell) in the folder containing wanda_pc_bridge.py, and run once:
+$pyw = (Get-Command pythonw).Source
+$script = (Resolve-Path .\wanda_pc_bridge.py).Path
+$startup = [Environment]::GetFolderPath('Startup')
+$sc = (New-Object -ComObject WScript.Shell).CreateShortcut("$startup\WandaPCBridge.lnk")
+$sc.TargetPath = $pyw$sc.Arguments = "`"$script`""
+$sc.WorkingDirectory = (Split-Path$script)
+$sc.WindowStyle = 7$sc.Save()
+Start-Process -FilePath $pyw -ArgumentList "`"$script`"" -WorkingDirectory (Split-Path $script)
