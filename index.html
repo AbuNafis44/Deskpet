@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanda - ESP32-S3 DeskPet Web Flasher</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { --bg:#0b0f19; --card:#131a2a; --border:#24304a; --text:#e6edf7; --muted:#93a4c3; --cyan:#38bdf8; --violet:#a78bfa; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at top,#15223d 0%,var(--bg) 60%); color:var(--text); min-height:100vh; display:flex; justify-content:center; padding:32px 16px; }
+    .wrap { width:100%; max-width:760px; }
+    .hero { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:36px 24px; box-shadow:0 20px 50px rgba(0,0,0,.45); }
+    .badge { display:inline-block; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--cyan); background:rgba(56,189,248,.12); border:1px solid rgba(56,189,248,.35); border-radius:999px; padding:5px 14px; margin-bottom:14px; }
+    h1 { margin:0 0 10px; font-size:2rem; background:linear-gradient(90deg,#e0f2fe,var(--cyan),var(--violet)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .sub { margin:0 auto 26px; max-width:560px; color:var(--muted); line-height:1.55; font-size:.98rem; }
+    .flash-btn { background:linear-gradient(135deg,#0284c7,#7c3aed); color:#fff; border:none; border-radius:12px; padding:14px 30px; font-size:1.05rem; font-weight:700; cursor:pointer; box-shadow:0 10px 26px rgba(56,189,248,.3); }
+    .flash-btn:hover { filter:brightness(1.1); }
+    .notice { margin-top:14px; font-size:.85rem; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-top:20px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; }
+    .card h2 { margin:0 0 12px; font-size:1.05rem; color:var(--cyan); }
+    ol { margin:0; padding-left:20px; color:var(--muted); line-height:1.65; font-size:.92rem; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th,td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--border); }
+    th { color:var(--text); } td { color:var(--muted); }
+    code { color:#bae6fd; background:rgba(56,189,248,.1); padding:2px 6px; border-radius:5px; font-size:.85em; }
+    footer { text-align:center; margin-top:22px; font-size:.82rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">ESP32-S3 N16R8 &bull; v2.6.0</div>
+      <h1>Wanda - ESP32-S3 DeskPet</h1>
+      <p class="sub">One-click USB firmware installer for your AI desktop companion robot. Includes "Hey Wanda" wake word, XiaoZhi / Gemini / Groq AI, 4-tab Touch UI, Focus Timer, Weather, and Web Portal.</p>
+      <esp-web-install-button manifest="./manifest.json">
+        <button slot="activate" class="flash-btn">Connect &amp; Flash Wanda</button>
+        <span slot="unsupported" class="notice">Open this page in desktop Google Chrome or Microsoft Edge.</span>
+        <span slot="not-allowed" class="notice">Web flashing requires HTTPS (GitHub Pages) or localhost.</span>
+      </esp-web-install-button>
+      <div class="notice">Plug in your ESP32-S3 via USB-C data cable, click <strong>Connect &amp; Flash Wanda</strong>, and pick the COM port.</div>
+    </section>
+    <div class="grid">
+      <section class="card">
+        <h2>First-Time Setup</h2>
+        <ol>
+          <li>Flash firmware and let ESP32-S3 reboot.</li>
+          <li>Wait 20 seconds if no Wi-Fi is saved to enter setup hotspot.</li>
+          <li>Connect to the hotspot and open <code>http://192.168.4.1</code> for Wi-Fi.</li>
+          <li>Open the DeskPet IP shown on screen to add AI keys, city, and Laptop Bridge URL.</li>
+        </ol>
+      </section>
+      <section class="card">
+        <h2>Hardware Pinout</h2>
+        <table>
+          <tr><th>Module</th><th>GPIO Pins</th></tr>
+          <tr><td>ILI9341 LCD</td><td>MOSI <code>11</code> SCK <code>12</code> CS <code>10</code> DC <code>9</code> RST <code>14</code> LED <code>21</code></td></tr>
+          <tr><td>XPT2046 Touch</td><td>CLK <code>15</code> CS <code>16</code> DIN <code>17</code> DO <code>18</code> IRQ <code>8</code></td></tr>
+          <tr><td>INMP441 Mic</td><td>WS <code>42</code> SCK <code>41</code> DIN <code>40</code></td></tr>
+          <tr><td>MAX98357A Amp</td><td>BCLK <code>4</code> LRCK <code>5</code> DOUT <code>6</code></td></tr>
+          <tr><td>TTP223B / RGB</td><td>Touch <code>7</code> &bull; WS2812 LED <code>48</code></td></tr>
+        </table>
+      </section>
+    </div>
+    <footer>Built for ESP32-S3 (16 MB Flash / 8 MB OPI PSRAM) &bull; Powered by ESP Web Tools</footer>
+  </main>
+</body>
+</html>
